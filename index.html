@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142238">
+  <meta name="description" content="Статус заявки, подобранные товары и счёт в кабинете покупателя">
+  <title>Заявка № 853933 · Кабинет покупателя</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">К заявке</a>
+
+  <aside class="sidebar">
+    <a class="brand" href="#overview">
+      <span class="brand-mark" data-icon="package"></span>
+      <span>Кабинет<br> покупателя</span>
+    </a>
+    <nav aria-label="Разделы заявки" class="nav">
+      <a href="#overview" aria-current="location"><span data-icon="layout"></span>Обзор</a>
+      <a href="#positions"><span data-icon="list"></span>Позиции</a>
+      <a href="#documents"><span data-icon="file"></span>Реквизиты и счёт</a>
+    </nav>
+    <div class="account">
+      <span class="account-mark" data-icon="building"></span>
+      <span class="account-name" data-payer></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <span class="breadcrumb"><span data-icon="layout"></span> Заявка покупателя</span>
+      <label class="demo-picker">
+        <span>Режим демо</span>
+        <span class="select-frame">
+          <select id="demo-stage">
+            <option value="received">Заявка получена</option>
+            <option value="matching" selected>Подбор товаров</option>
+            <option value="offer">Согласование предложения</option>
+            <option value="invoice">Счёт выставлен</option>
+          </select>
+          <span class="select-chevron" data-icon="chevron-down"></span>
+        </span>
+      </label>
+    </header>
+
+    <div class="content">
+      <section id="overview" aria-labelledby="order-title">
+        <div class="request-header">
+          <div>
+            <h1 id="order-title">Заявка № <span id="order-number">853933</span></h1>
+            <p class="request-payer" data-payer></p>
+          </div>
+          <a class="text-link" href="#documents"><span data-icon="building"></span>Реквизиты и счёт<span data-icon="arrow-right"></span></a>
+        </div>
+
+        <div class="overview-grid">
+          <section class="panel progress-panel" aria-labelledby="progress-heading">
+            <div class="section-top">
+              <h2 id="progress-heading">Ход обработки</h2>
+              <span class="stage-indicator" id="stage-indicator"></span>
+            </div>
+            <ol class="timeline" id="timeline" aria-label="Этапы обработки"></ol>
+            <div class="next-step">
+              <span class="next-icon" id="next-icon"></span>
+              <div>
+                <h3 id="stage-title"></h3>
+                <p id="stage-description"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel summary-panel" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">Стоимость заявки</h2>
+            <div class="amount-row">
+              <p class="summary-amount" id="summary-amount"></p>
+              <p class="amount-label" id="amount-label"></p>
+            </div>
+            <div class="summary-labels">
+              <span id="matched-count"></span><span id="total-count"></span>
+            </div>
+            <div class="bar" id="match-progress" role="progressbar" aria-label="Подобрано позиций" aria-valuemin="0"><span id="match-fill"></span></div>
+            <p class="summary-note" id="summary-note"></p>
+          </section>
+        </div>
+        <p class="visually-hidden" id="status-announcement" role="status"></p>
+      </section>
+
+      <section class="panel positions-panel" id="positions" aria-labelledby="positions-heading">
+        <div class="section-top positions-top">
+          <h2 id="positions-heading">Товарные позиции <span class="count" id="position-count"></span></h2>
+          <div class="filters" role="group" aria-label="Показать позиции">
+            <button type="button" class="filter" data-filter="all" aria-pressed="true" aria-controls="position-rows">Все <span id="all-count"></span></button>
+            <button type="button" class="filter" data-filter="pending" aria-pressed="false" aria-controls="position-rows"><span id="pending-filter-label">В подборе</span> <span id="pending-count"></span></button>
+          </div>
+        </div>
+        <table class="items" role="table" aria-labelledby="positions-heading">
+          <colgroup><col class="col-index"><col class="col-client"><col class="col-supplier"><col class="col-quantity"><col class="col-price"><col class="col-total"><col class="col-shipping"></colgroup>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">№</th>
+              <th role="columnheader" scope="col">Запрошено</th>
+              <th role="columnheader" scope="col">Предложено</th>
+              <th role="columnheader" scope="col" class="number-cell">Кол-во</th>
+              <th role="columnheader" scope="col" class="number-cell">Цена за ед.</th>
+              <th role="columnheader" scope="col" class="number-cell">Сумма</th>
+              <th role="columnheader" scope="col">Отгрузка</th>
+            </tr>
+          </thead>
+          <tbody id="position-rows" role="rowgroup"></tbody>
+        </table>
+        <div class="table-total">
+          <div>
+            <strong id="table-total-label"></strong>
+            <p id="table-total-note"></p>
+          </div>
+          <strong id="table-total-amount"></strong>
+        </div>
+      </section>
+
+      <section class="documents" id="documents" aria-label="Реквизиты и счёт">
+        <details class="panel payer-card" open>
+          <summary><span data-icon="building"></span><h2>Реквизиты плательщика</h2><span class="details-chevron" data-icon="chevron-down"></span></summary>
+          <dl id="payer-details"></dl>
+        </details>
+
+        <section class="panel invoice-card" aria-labelledby="invoice-heading">
+          <h2 id="invoice-heading"><span data-icon="file"></span>Счёт на оплату</h2>
+          <div id="invoice-content"></div>
+        </section>
+      </section>
+
+      <footer class="footer">Учебный кабинет покупателя</footer>
+    </div>
+  </main>
+
+  <template id="row-template">
+    <tr role="row">
+      <td class="row-index" role="cell"></td>
+      <td class="client-cell" role="cell"><span class="mobile-label" aria-hidden="true">Запрошено</span><strong></strong></td>
+      <td class="supplier-cell" role="cell"><span class="mobile-label" aria-hidden="true">Предложено</span><span class="supplier-name"></span><small class="sku"></small></td>
+      <td class="quantity-cell number-cell" role="cell"><span class="mobile-label" aria-hidden="true">Количество</span><span class="value"></span></td>
+      <td class="price-cell number-cell" role="cell"><span class="mobile-label" aria-hidden="true">Цена за ед.</span><span class="value"></span></td>
+      <td class="total-cell number-cell" role="cell"><span class="mobile-label" aria-hidden="true">Сумма</span><strong class="value"></strong></td>
+      <td class="shipping-cell" role="cell"><span class="mobile-label" aria-hidden="true">Отгрузка</span><span class="value"></span></td>
+    </tr>
+  </template>
+</body>
+</html>
